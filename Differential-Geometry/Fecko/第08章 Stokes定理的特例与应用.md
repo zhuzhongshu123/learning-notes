@@ -46,6 +46,21 @@ created: 2026-11-17
 > | $\Delta$ | Laplace–de Rham 算子 |
 > | $\partial_n$ | 沿外法向的方向导数 |
 
+## 目录与学习路径
+
+> 下表把**原书小节**与本文一一对应，并写明每一节的学习目标。**建议严格按原书顺序（自上而下）阅读**；§0 只是读前直觉，可先扫一眼，正文从 §1 开始。
+
+| 原书小节 | 本文章节 | 学完这一节能做什么 |
+|---|---|---|
+| 8.1 基本情形 | §1 | 0-形式积分即求值；低维 Stokes 对照 |
+| 8.2 向量场的散度与 Gauss 定理 | §2 | $\operatorname{div}=*d*$；Gauss 定理；不可压缩 $\Leftrightarrow$ 保体积 |
+| 8.3 余微分与 Laplace–de Rham 算子 | §3 | $\delta$、$\Delta$、调和形式 |
+| 8.4 Green 恒等式 | §4 | 分部积分；Poisson 方程解的唯一性 |
+| 8.5 $E^3$ 中的向量分析 | §5 | grad/curl/div 字典；曲线坐标；电磁学形式版本 |
+| 8.6 复变量函数 | §6 | Cauchy 定理、Cauchy 积分公式、留数 |
+| 延伸（非原书） | §7 | 离散外微分、有限元、格点规范 |
+| 收尾 | §8 | 公式速查、常见错误、自检 |
+
 ## 0. 先建立直觉：源与通量
 
 ### 0.1 一个水箱
@@ -56,7 +71,7 @@ $$
 \oint_{\partial D}\mathbf V\cdot d\mathbf S=\int_D\operatorname{div}\mathbf V\,dV .
 $$
 
-**左边是穿过边界的通量，右边是内部的源密度。** 这就是 Gauss 定理。
+**左边是穿过边界的通量，右边是内部的源密度。** 这就是 Gauss 定理（严格陈述与证明见 §2）。
 
 ### 0.2 三个层次
 
@@ -142,6 +157,8 @@ $$
 | 2 | Gauss | $\oint_{\partial D}*\tilde V=\int_D\operatorname{div}V$ |
 
 **读法**：三条定理不是三个公式，而是同一个 $\int_{\partial c}\omega=\int_c d\omega$ 在 $p=0,1,2$ 的展开。
+
+> **顺序提示**：本例只是预览，只用到第 7 章的 Stokes 定理；Green 与 Gauss 的正式陈述分别在 §4 与 §2，证明也在那里给出。
 
 ## 2. 散度与 Gauss 定理
 
@@ -370,6 +387,139 @@ $$
 
 > **图 8-3**　球壳层：内表面法向朝里、外表面法向朝外，两个通量相减。**$f=1/r^2$ 时两者相等，正是「点电荷在原点」的高斯定律。**
 
+### 习题 8.2.5　径向场的散度与通量
+
+**题目**：$V=f(r)\partial_r$。证明
+
+$$
+\operatorname{div}V=\frac1{r^2}\frac{d}{dr}\big(r^2f(r)\big),\qquad
+\int_{S_r}*\tilde V=4\pi r^2f(r).
+$$
+
+**解答**：
+
+**第一步：通量形式。** $\tilde V=f\,dr$，$*\tilde V=f\,r^2\sin\vartheta\,d\vartheta\wedge d\varphi$。
+
+**第二步：面积分。** 得 $4\pi r^2f(r)$。
+
+**第三步：散度。** 对球 $B_r$ 用 Gauss：
+
+$$
+\int_{B_r}\operatorname{div}V\,\omega=4\pi r^2f(r).
+$$
+
+对 $r$ 求导并除以 $4\pi r^2$：
+
+$$
+\operatorname{div}V=\frac1{r^2}\frac{d}{dr}\big(r^2f\big).
+$$
+
+**第四步：核对。** $f=1/r^2$ 时散度为零；$f=r$ 时为 $3$。$\square$
+
+### 习题 8.2.9　流体力学的连续性方程
+
+**题目**：设 $\rho$ 是密度、$V$ 是速度。证明质量守恒可写成
+
+$$
+\partial_t\rho+\operatorname{div}(\rho V)=0 .
+$$
+
+**解答**：
+
+**第一步：任意区域的质量。**
+
+$$
+M(t)=\int_{D(t)}\rho\,\omega .
+$$
+
+**第二步：求导。** 用第 4 章的体积导数（带密度）：
+
+$$
+\frac{dM}{dt}=\int_D\big(\partial_t\rho+\operatorname{div}(\rho V)\big)\omega .
+$$
+
+**第三步：守恒。** 对一切 $D$，$dM/dt=0$，故被积函数为零。$\square$
+
+> **读法**：$\operatorname{div}(\rho V)$ 是「质量通量的散度」；方程说「密度的增加 = 流入的质量」。
+
+### 例（球坐标验证 Gauss）
+
+取 $V=r^2\partial_r$。
+
+**第一步：散度。** 由习题 8.2.5，
+
+$$
+\operatorname{div}V=\frac1{r^2}\frac{d}{dr}(r^2\cdot r^2)=\frac1{r^2}\cdot4r^3=4r .
+$$
+
+**第二步：体积分。** 半径 $R$ 的球：
+
+$$
+\int_{B_R}4r\,\omega=\int_0^R4r\cdot4\pi r^2\,dr=16\pi\cdot\frac{R^4}{4}=4\pi R^4 .
+$$
+
+**第三步：面积分。** 球面上 $V\cdot n=R^2$，面积 $4\pi R^2$，故通量 $=4\pi R^4$。
+
+**第四步：核对。** 两边相等 ✓。**这个例子说明：散度里的 $1/r^2$ 因子与球面积的 $4\pi r^2$ 正好配套。** $\square$
+
+### 习题 8.2.4　单位球的通量
+
+**题目**：$V=(x,y,z)$，$D$ 是单位球。用两种方法算通量。
+
+**解答**：
+
+**体积分**：$\operatorname{div}V=3$，$\int_D3\,dV=3\cdot\frac{4\pi}{3}=4\pi$。
+
+**面积分**：球面上 $V\cdot n=1$，面积 $4\pi$，故 $4\pi$ ✓。$\square$
+
+### 例（柱坐标下的 Gauss）
+
+取 $V=r\partial_r$（柱坐标），$D$ 是半径 $R$、高 $h$ 的圆柱。
+
+**第一步：散度。** 柱坐标 $\operatorname{div}V=\frac1r\partial_r(r\cdot r)=2$。
+
+**第二步：体积分。** $\int_D2\,dV=2\cdot\pi R^2h=2\pi R^2h$。
+
+**第三步：面积分。** 侧面上 $V\cdot n=R$，侧面积 $2\pi Rh$，贡献 $2\pi R^2h$；上下底面 $V\cdot n=0$。合计 $2\pi R^2h$ ✓。
+
+**读法**：柱坐标的 $1/r$ 因子与侧面积的 $2\pi R$ 配套；这是「散度公式必须用对坐标」的例证。$\square$
+
+### 例（阿基米德浮力）
+
+设流体压强 $p=p_0-\rho gz$，物体占区域 $D$，表面法向朝外。
+
+**第一步：总压力。** 表面力 $\mathbf F=-\oint_{\partial D}p\,n\,dS$。
+
+**第二步：用 Gauss（分量形式）。** $\oint p n_i\,dS=\int_D\partial_ip\,dV$。
+
+**第三步：代入压强。** $\partial_xp=\partial_yp=0$，$\partial_zp=-\rho g$，故
+
+$$
+F_z=-\int_D(-\rho g)dV=\rho g\,\operatorname{Vol}(D).
+$$
+
+**第四步：结论。** 浮力等于排开流体的重量——阿基米德原理就是 Gauss 定理。$\square$
+
+### 例（热传导与散度）
+
+设热流 $\mathbf q=-k\nabla T$。
+
+**第一步：能量守恒。** 任意区域 $D$ 内热量的变化率等于流入通量：
+
+$$
+\int_D\rho c\,\partial_tT\,dV=-\oint_{\partial D}\mathbf q\cdot d\mathbf S .
+$$
+
+**第二步：Gauss。** 右边 $=-\int_D\operatorname{div}\mathbf q\,dV$。
+
+**第三步：对一切 $D$ 成立。**
+
+$$
+\rho c\,\partial_tT=-\operatorname{div}\mathbf q=\operatorname{div}(k\nabla T)=k\Delta T .
+$$
+
+**第四步：读法。** 热方程 $\partial_tT=\alpha\Delta T$ 是「守恒律 + Gauss + 本构关系」的三步产物。$\square$
+
 ## 3. 余微分与 Laplace–de Rham 算子
 
 ### 3.1 定义
@@ -503,34 +653,6 @@ $$
 
 **读法**：$\Delta f$ 是「梯度的散度」，衡量某点的值比周围平均高还是低。
 
-### 习题 8.2.5　径向场的散度与通量
-
-**题目**：$V=f(r)\partial_r$。证明
-
-$$
-\operatorname{div}V=\frac1{r^2}\frac{d}{dr}\big(r^2f(r)\big),\qquad
-\int_{S_r}*\tilde V=4\pi r^2f(r).
-$$
-
-**解答**：
-
-**第一步：通量形式。** $\tilde V=f\,dr$，$*\tilde V=f\,r^2\sin\vartheta\,d\vartheta\wedge d\varphi$。
-
-**第二步：面积分。** 得 $4\pi r^2f(r)$。
-
-**第三步：散度。** 对球 $B_r$ 用 Gauss：
-
-$$
-\int_{B_r}\operatorname{div}V\,\omega=4\pi r^2f(r).
-$$
-
-对 $r$ 求导并除以 $4\pi r^2$：
-
-$$
-\operatorname{div}V=\frac1{r^2}\frac{d}{dr}\big(r^2f\big).
-$$
-
-**第四步：核对。** $f=1/r^2$ 时散度为零；$f=r$ 时为 $3$。$\square$
 
 ### 习题 8.3.12　$\delta$ 幂零
 
@@ -627,6 +749,32 @@ $$
 **题目**：证明定理 6。
 
 **解答**：即定理 6；核心是取 $u=v$ 后 $u\Delta u=0$、边界项为零，得 $\int|du|^2=0$。$\square$
+
+### 例（Dirichlet 能量最小）
+
+设 $u$ 在 $D$ 内调和（$\Delta u=0$）、在边界取给定值 $g$。定义能量
+
+$$
+E(v):=\int_D|dv|^2\,\omega .
+$$
+
+**第一步：取任意 $v$，$v|_{\partial D}=g$。** 令 $w:=v-u$，则 $w|_{\partial D}=0$。
+
+**第二步：展开能量。**
+
+$$
+E(v)=\int_D|du+dw|^2=E(u)+2\int_D\langle du,dw\rangle+E(w).
+$$
+
+**第三步：交叉项为零。** 由 Green 恒等式（取 $u$ 与 $w$）：
+
+$$
+\int_D\big(w\Delta u+\langle du,dw\rangle\big)=\int_{\partial D}w\,\partial_nu=0,
+$$
+
+因为 $\Delta u=0$、$w|_{\partial D}=0$。故交叉项 $=0$。
+
+**第四步：结论。** $E(v)=E(u)+E(w)\ge E(u)$，等号仅当 $v=u$。**调和函数是 Dirichlet 能量的唯一极小元。** $\square$
 
 ## 5. $E^3$ 中的向量分析
 
@@ -756,33 +904,8 @@ $$
 
 **核对**：$V=r\partial_r$ 时球坐标散度为 $\frac1{r^2}\partial_r(r^3)=3$ ✓。$\square$
 
-### 习题 8.2.9　流体力学的连续性方程
 
-**题目**：设 $\rho$ 是密度、$V$ 是速度。证明质量守恒可写成
-
-$$
-\partial_t\rho+\operatorname{div}(\rho V)=0 .
-$$
-
-**解答**：
-
-**第一步：任意区域的质量。**
-
-$$
-M(t)=\int_{D(t)}\rho\,\omega .
-$$
-
-**第二步：求导。** 用第 4 章的体积导数（带密度）：
-
-$$
-\frac{dM}{dt}=\int_D\big(\partial_t\rho+\operatorname{div}(\rho V)\big)\omega .
-$$
-
-**第三步：守恒。** 对一切 $D$，$dM/dt=0$，故被积函数为零。$\square$
-
-> **读法**：$\operatorname{div}(\rho V)$ 是「质量通量的散度」；方程说「密度的增加 = 流入的质量」。
-
-### 5.5 电磁学的形式版本
+### 5.2 电磁学的形式版本
 
 在四维时空中，令 $F=\frac12F_{\mu\nu}dx^\mu\wedge dx^\nu$，$J=J_\mu dx^\mu$。
 
@@ -806,7 +929,35 @@ $$
 
 **第四步：规范势。** 局部上 $F=dA$（因为 $dF=0$ 且局部可缩）；$A$ 就是电磁势。**规范变换 $A\to A+d\chi$ 不改变 $F$**，这就是规范不变性的几何来源。
 
-### 6. 复变量：Cauchy 定理
+### 例（Maxwell 方程的两行形式）
+
+**第一步：场强。** $F=-E_i\,dt\wedge dx^i+\frac12\epsilon_{ijk}B_k\,dx^i\wedge dx^j$。
+
+**第二步：齐次。** $dF=0$ 给出 $\nabla\cdot B=0$ 与 $\partial_tB+\nabla\times E=0$。
+
+**第三步：非齐次。** $d{*}F=J$ 给出 $\nabla\cdot E=\rho$ 与 $\partial_tE-\nabla\times B=-J$（取单位制）。
+
+**第四步：积分形式。** 对 $d{*}F=J$ 用 Stokes：
+
+$$
+\oint_{\partial D}{*}F=\int_DJ .
+$$
+
+左边是电通量，右边是电荷——这就是高斯定律。**微分形式与积分形式只差一次 Stokes。** $\square$
+
+### 习题 8.5.8　Gauss 的积分形式
+
+**题目**：由 $d{*}F=J$ 推出 $\oint_{\partial D}E\cdot dS=Q_D$。
+
+**解答**：
+
+**第一步：Stokes。** $\int_Dd{*}F=\int_{\partial D}{*}F$。
+
+**第二步：识别。** $*F$ 是 $(E,B)$ 的通量 2-形式；其边界积分就是电通量。
+
+**第三步：右侧。** $\int_DJ=Q_D$。故电通量等于内部电荷。$\square$
+
+## 6. 复变量：Cauchy 定理
 
 ### 定理 7（Cauchy）
 
@@ -830,128 +981,31 @@ $$
 
 **第四步：Stokes。** $\oint_{\partial D}f\,dz=\int_Dd(f\,dz)=0$。$\square$
 
-### 习题 8.6.5　Cauchy（完整）
+### 习题 8.6.5　Cauchy 定理（完整）
 
-**题目**：证明定理 7。
+**题目**：$D\subset\mathbb{C}$ 带标准定向，$f$ 全纯。证明 $\oint_{\partial D}f\,dz=0$。
 
-**解答**：即定理 7 的四步。**关键**：$d(f\,dz)=\partial_{\bar z}f\,d\bar z\wedge dz$；全纯 ⇔ $\partial_{\bar z}f=0$。$\square$
+**解答**：
 
-<div align="center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" width="620" style="max-width:100%;height:auto" font-family="'Times New Roman','Cambria Math',serif">
-  <ellipse cx="220" cy="135" rx="120" ry="85" fill="#f7fbff" stroke="#31708e" stroke-width="1.6"/>
-  <path d="M220 50 A85 85 0 1 1 219 50" fill="none" stroke="#c0392b" stroke-width="2.4" marker-end="url(#cz1)"/>
-  <circle cx="220" cy="135" r="16" fill="#fff" stroke="#c77700" stroke-width="1.6" stroke-dasharray="4 3"/>
-  <text x="220" y="140" text-anchor="middle" font-size="11" fill="#c77700">奇点</text>
-  <text x="220" y="258" text-anchor="middle" font-size="13" fill="#444">全纯区内的闭路积分 = 0</text>
-  <text x="480" y="120" font-size="13" fill="#444">洞里的奇点决定积分值</text>
-  <text x="480" y="148" font-size="12" fill="#777">这就是留数定理的几何来源</text>
-  <defs>
-    <marker id="cz1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#c0392b"/></marker>
-  </defs>
-</svg>
-</div>
-
-> **图 8-6**　Cauchy 定理：在全纯区域内，回路积分绕一圈为零；一旦区域里有奇点（挖洞），积分就不再为零。**「洞」是第 9 章上同调的主角。**
-
-### 例（球坐标验证 Gauss）
-
-取 $V=r^2\partial_r$。
-
-**第一步：散度。** 由习题 8.2.5，
+**第一步：实形式。** $z=x+iy$、$dz=dx+i\,dy$、$f=u+iv$：
 
 $$
-\operatorname{div}V=\frac1{r^2}\frac{d}{dr}(r^2\cdot r^2)=\frac1{r^2}\cdot4r^3=4r .
+f\,dz=(u+iv)(dx+i\,dy)=(u\,dx-v\,dy)+i(v\,dx+u\,dy).
 $$
 
-**第二步：体积分。** 半径 $R$ 的球：
+**第二步：实部的外微分。**
 
 $$
-\int_{B_R}4r\,\omega=\int_0^R4r\cdot4\pi r^2\,dr=16\pi\cdot\frac{R^4}{4}=4\pi R^4 .
+d(u\,dx-v\,dy)=-u_y\,dx\wedge dy-v_x\,dx\wedge dy=-(u_y+v_x)dx\wedge dy .
 $$
 
-**第三步：面积分。** 球面上 $V\cdot n=R^2$，面积 $4\pi R^2$，故通量 $=4\pi R^4$。
+**第三步：Cauchy–Riemann。** $u_x=v_y$、$u_y=-v_x$，故 $u_y+v_x=0$；实部的 $d$ 为零。
 
-**第四步：核对。** 两边相等 ✓。**这个例子说明：散度里的 $1/r^2$ 因子与球面积的 $4\pi r^2$ 正好配套。** $\square$
+**第四步：虚部。** 同理 $d(v\,dx+u\,dy)=(v_x-u_y)dx\wedge dy=0$。
 
-## 7. 收尾
+**第五步：Stokes。** $\oint_{\partial D}f\,dz=\int_D d(f\,dz)=0$。$\square$
 
-### 7.1 三句话
-
-1. **Gauss 定理 = Stokes + 散度定义**：$\int_D\operatorname{div}V\omega_g=\int_{\partial D}*\tilde V$。
-2. **$\delta$ 是 $d$ 的伴随**，$\Delta=-(d\delta+\delta d)$；函数上 $\Delta f=\operatorname{div}\nabla f$。
-3. **Green 是分部积分**；它给出唯一性；**Cauchy 是它在复平面的特例**。
-
-### 7.2 公式速查
-
-| 对象 | 公式 | 备注 |
-|---|---|---|
-| 散度 | $\operatorname{div}V=*d(*\tilde V)$ | 形式定义 |
-| Gauss | $\int_D\operatorname{div}V\omega_g=\int_{\partial D}*\tilde V$ | 通量 |
-| 不可压缩 | $\operatorname{div}V=0$ | 保体积 |
-| 径向场 | $\operatorname{div}(f\partial_r)=\frac1{r^2}(r^2f)'$ | — |
-| 余微分 | $\delta=(-1)^{np+n+1}*d*$ | 降次 |
-| Laplace | $\Delta=-(d\delta+\delta d)$ | $\Delta f=\operatorname{div}\nabla f$ |
-| Green | $\int_D(u\Delta v+\langle du,dv\rangle)=\int_{\partial D}u\partial_nv$ | 分部积分 |
-| 唯一性 | $\Delta u=0,u|_{\partial}=0\Rightarrow u=0$ | 正定 |
-| Cauchy | $\oint_{\partial D}f\,dz=0$ | 全纯 |
-
-### 7.3 十个常见问题
-
-**1. 散度为什么是 $*d*$？** $*\tilde V$ 是通量形式，$d$ 给源密度，$*$ 变回函数。
-
-**2. Gauss 需要定向吗？** 需要，外法向依赖定向。
-
-**3. 不可压缩的三种说法？** 通量为零、散度为零、保体积。
-
-**4. $1/r^2$ 的散度为何在原点外为零？** 直接算 $\frac1{r^2}(r^2\cdot r^{-2})'=0$；源是 δ 函数。
-
-**5. 球壳通量为何为零？** 内外球面通量相等相反。
-
-**6. $\delta$ 与 $d$ 的关系？** 互为伴随（无边紧流形）。
-
-**7. $\Delta$ 在函数上？** 梯度的散度。
-
-**8. Green 怎么记？** 对 $u\nabla v$ 用 Gauss。
-
-**9. Poisson 唯一性？** $\int|du|^2=0$。
-
-**10. Cauchy 与 Stokes？** 全纯 ⇒ $f\,dz$ 闭。
-
-### 7.4 自检七问
-
-1. **散度定义？** $*d(*\tilde V)$。
-2. **Gauss 定理？** 见 7.2。
-3. **不可压缩三说法？** 见 7.3。
-4. **径向场散度？** $\frac1{r^2}(r^2f)'$。
-5. **$\delta$ 与 $\Delta$？** 见 7.2。
-6. **Green 第一恒等式？** 见 7.2。
-7. **Cauchy 证明？** 全纯 ⇒ $d(f\,dz)=0$ ⇒ Stokes。
-
-### 例（Dirichlet 能量最小）
-
-设 $u$ 在 $D$ 内调和（$\Delta u=0$）、在边界取给定值 $g$。定义能量
-
-$$
-E(v):=\int_D|dv|^2\,\omega .
-$$
-
-**第一步：取任意 $v$，$v|_{\partial D}=g$。** 令 $w:=v-u$，则 $w|_{\partial D}=0$。
-
-**第二步：展开能量。**
-
-$$
-E(v)=\int_D|du+dw|^2=E(u)+2\int_D\langle du,dw\rangle+E(w).
-$$
-
-**第三步：交叉项为零。** 由 Green 恒等式（取 $u$ 与 $w$）：
-
-$$
-\int_D\big(w\Delta u+\langle du,dw\rangle\big)=\int_{\partial D}w\,\partial_nu=0,
-$$
-
-因为 $\Delta u=0$、$w|_{\partial D}=0$。故交叉项 $=0$。
-
-**第四步：结论。** $E(v)=E(u)+E(w)\ge E(u)$，等号仅当 $v=u$。**调和函数是 Dirichlet 能量的唯一极小元。** $\square$
+> **含义**：Cauchy 定理 = Stokes + 全纯条件。它也解释了「洞」：在挖去奇点的区域上，$f\,dz$ 闭但不恰当（第 9 章）。
 
 ### 例（Cauchy 积分公式的来源）
 
@@ -980,28 +1034,6 @@ f(a)=\frac1{2\pi i}\oint_{\partial D}\frac{f(z)}{z-a}dz .
 $$
 
 **读法**：Cauchy 积分公式不是独立定理，而是「挖洞 + Stokes + 取极限」。洞里的奇点贡献 $2\pi i f(a)$。$\square$
-
-### 习题 8.2.4　单位球的通量
-
-**题目**：$V=(x,y,z)$，$D$ 是单位球。用两种方法算通量。
-
-**解答**：
-
-**体积分**：$\operatorname{div}V=3$，$\int_D3\,dV=3\cdot\frac{4\pi}{3}=4\pi$。
-
-**面积分**：球面上 $V\cdot n=1$，面积 $4\pi$，故 $4\pi$ ✓。$\square$
-
-### 例（柱坐标下的 Gauss）
-
-取 $V=r\partial_r$（柱坐标），$D$ 是半径 $R$、高 $h$ 的圆柱。
-
-**第一步：散度。** 柱坐标 $\operatorname{div}V=\frac1r\partial_r(r\cdot r)=2$。
-
-**第二步：体积分。** $\int_D2\,dV=2\cdot\pi R^2h=2\pi R^2h$。
-
-**第三步：面积分。** 侧面上 $V\cdot n=R$，侧面积 $2\pi Rh$，贡献 $2\pi R^2h$；上下底面 $V\cdot n=0$。合计 $2\pi R^2h$ ✓。
-
-**读法**：柱坐标的 $1/r$ 因子与侧面积的 $2\pi R$ 配套；这是「散度公式必须用对坐标」的例证。$\square$
 
 ### 例（留数定理）
 
@@ -1044,71 +1076,7 @@ $$
 
 **第三步：与留数对照。** $\operatorname{Res}_{z=0}\frac1z=1$，故 $2\pi i\cdot1$ ✓。$\square$
 
-### 例（阿基米德浮力）
-
-设流体压强 $p=p_0-\rho gz$，物体占区域 $D$，表面法向朝外。
-
-**第一步：总压力。** 表面力 $\mathbf F=-\oint_{\partial D}p\,n\,dS$。
-
-**第二步：用 Gauss（分量形式）。** $\oint p n_i\,dS=\int_D\partial_ip\,dV$。
-
-**第三步：代入压强。** $\partial_xp=\partial_yp=0$，$\partial_zp=-\rho g$，故
-
-$$
-F_z=-\int_D(-\rho g)dV=\rho g\,\operatorname{Vol}(D).
-$$
-
-**第四步：结论。** 浮力等于排开流体的重量——阿基米德原理就是 Gauss 定理。$\square$
-
-### 例（热传导与散度）
-
-设热流 $\mathbf q=-k\nabla T$。
-
-**第一步：能量守恒。** 任意区域 $D$ 内热量的变化率等于流入通量：
-
-$$
-\int_D\rho c\,\partial_tT\,dV=-\oint_{\partial D}\mathbf q\cdot d\mathbf S .
-$$
-
-**第二步：Gauss。** 右边 $=-\int_D\operatorname{div}\mathbf q\,dV$。
-
-**第三步：对一切 $D$ 成立。**
-
-$$
-\rho c\,\partial_tT=-\operatorname{div}\mathbf q=\operatorname{div}(k\nabla T)=k\Delta T .
-$$
-
-**第四步：读法。** 热方程 $\partial_tT=\alpha\Delta T$ 是「守恒律 + Gauss + 本构关系」的三步产物。$\square$
-
-### 例（Maxwell 方程的两行形式）
-
-**第一步：场强。** $F=-E_i\,dt\wedge dx^i+\frac12\epsilon_{ijk}B_k\,dx^i\wedge dx^j$。
-
-**第二步：齐次。** $dF=0$ 给出 $\nabla\cdot B=0$ 与 $\partial_tB+\nabla\times E=0$。
-
-**第三步：非齐次。** $d{*}F=J$ 给出 $\nabla\cdot E=\rho$ 与 $\partial_tE-\nabla\times B=-J$（取单位制）。
-
-**第四步：积分形式。** 对 $d{*}F=J$ 用 Stokes：
-
-$$
-\oint_{\partial D}{*}F=\int_DJ .
-$$
-
-左边是电通量，右边是电荷——这就是高斯定律。**微分形式与积分形式只差一次 Stokes。** $\square$
-
-### 习题 8.5.8　Gauss 的积分形式
-
-**题目**：由 $d{*}F=J$ 推出 $\oint_{\partial D}E\cdot dS=Q_D$。
-
-**解答**：
-
-**第一步：Stokes。** $\int_Dd{*}F=\int_{\partial D}{*}F$。
-
-**第二步：识别。** $*F$ 是 $(E,B)$ 的通量 2-形式；其边界积分就是电通量。
-
-**第三步：右侧。** $\int_DJ=Q_D$。故电通量等于内部电荷。$\square$
-
-### 8. 离散外微分与数值方法
+## 7. 延伸话题：离散外微分与数值方法
 
 **1. 有限元。** 把区域剖成单形，$p$-形式放在 $p$ 维单形上（自由度 = 单形数）；$d$ 就是「边界矩阵」。Stokes 定理变成矩阵恒等式，散度定理在离散层面严格成立。
 
@@ -1118,7 +1086,7 @@ $$
 
 **4. 规范场数值。** 格点规范理论把 $A$ 放在边上、$F$ 放在面上；Wilson 圈就是「沿闭合链的和」，Stokes 定理保证它与曲面积分一致。
 
-### 习题 8.6.7　离散 Stokes
+### 习题 8.7.1　离散 Stokes
 
 **题目**：设三角形网格中每个面 $f$ 的边界是三条边 $e_1,e_2,e_3$（定向相容）。证明「面上 $d\omega$ 的和 = 边界边的 $\omega$ 的和」，内部边相消。
 
@@ -1130,7 +1098,61 @@ $$
 
 **第三步：结论。** 总和 = 外边界积分。$\square$
 
-### 7.5 五个常见错误
+## 8. 收尾
+
+### 8.1 三句话
+
+1. **Gauss 定理 = Stokes + 散度定义**：$\int_D\operatorname{div}V\omega_g=\int_{\partial D}*\tilde V$。
+2. **$\delta$ 是 $d$ 的伴随**，$\Delta=-(d\delta+\delta d)$；函数上 $\Delta f=\operatorname{div}\nabla f$。
+3. **Green 是分部积分**；它给出唯一性；**Cauchy 是它在复平面的特例**。
+
+### 8.2 公式速查
+
+| 对象 | 公式 | 备注 |
+|---|---|---|
+| 散度 | $\operatorname{div}V=*d(*\tilde V)$ | 形式定义 |
+| Gauss | $\int_D\operatorname{div}V\omega_g=\int_{\partial D}*\tilde V$ | 通量 |
+| 不可压缩 | $\operatorname{div}V=0$ | 保体积 |
+| 径向场 | $\operatorname{div}(f\partial_r)=\frac1{r^2}(r^2f)'$ | — |
+| 余微分 | $\delta=(-1)^{np+n+1}*d*$ | 降次 |
+| Laplace | $\Delta=-(d\delta+\delta d)$ | $\Delta f=\operatorname{div}\nabla f$ |
+| Green | $\int_D(u\Delta v+\langle du,dv\rangle)=\int_{\partial D}u\partial_nv$ | 分部积分 |
+| 唯一性 | $\Delta u=0,u\vert_{\partial}=0\Rightarrow u=0$ | 正定 |
+| Cauchy | $\oint_{\partial D}f\,dz=0$ | 全纯 |
+
+### 8.3 十个常见问题
+
+**1. 散度为什么是 $*d*$？** $*\tilde V$ 是通量形式，$d$ 给源密度，$*$ 变回函数。
+
+**2. Gauss 需要定向吗？** 需要，外法向依赖定向。
+
+**3. 不可压缩的三种说法？** 通量为零、散度为零、保体积。
+
+**4. $1/r^2$ 的散度为何在原点外为零？** 直接算 $\frac1{r^2}(r^2\cdot r^{-2})'=0$；源是 δ 函数。
+
+**5. 球壳通量为何为零？** 内外球面通量相等相反。
+
+**6. $\delta$ 与 $d$ 的关系？** 互为伴随（无边紧流形）。
+
+**7. $\Delta$ 在函数上？** 梯度的散度。
+
+**8. Green 怎么记？** 对 $u\nabla v$ 用 Gauss。
+
+**9. Poisson 唯一性？** $\int|du|^2=0$。
+
+**10. Cauchy 与 Stokes？** 全纯 ⇒ $f\,dz$ 闭。
+
+### 8.4 自检七问
+
+1. **散度定义？** $*d(*\tilde V)$。
+2. **Gauss 定理？** 见 7.2。
+3. **不可压缩三说法？** 见 7.3。
+4. **径向场散度？** $\frac1{r^2}(r^2f)'$。
+5. **$\delta$ 与 $\Delta$？** 见 7.2。
+6. **Green 第一恒等式？** 见 7.2。
+7. **Cauchy 证明？** 全纯 ⇒ $d(f\,dz)=0$ ⇒ Stokes。
+
+### 8.5 五个常见错误
 
 **1. 把 $*\tilde V$ 写成 $\tilde V$。** 通量是 $(n-1)$-形式；$\tilde V$ 是 1-形式。差一次 Hodge 星。
 
@@ -1142,7 +1164,7 @@ $$
 
 **5. Green 恒等式漏项。** 左边是 $u\Delta v+\langle du,dv\rangle$；只写 $u\Delta v$ 会少一半。
 
-### 7.6 三个补充例题
+### 8.6 三个补充例题
 
 **例 A**：计算 $\oint_{S^1}(x\,dy-y\,dx)$。由 Green，$d(x\,dy-y\,dx)=2dx\wedge dy$，积分为 $2\pi$。
 
@@ -1150,7 +1172,7 @@ $$
 
 **例 C**：$V=(x^2,y^2,z^2)$ 在 $(1,2,3)$ 处的散度：$2x+2y+2z=12$。
 
-### 7.7 复习提纲（六问六答）
+### 8.7 复习提纲（六问六答）
 
 **1. Gauss 定理的两种写法？**
 微分形式 $\int_D\operatorname{div}V\,\omega_g=\int_{\partial D}*\tilde V$；向量形式 $\oint\mathbf V\cdot d\mathbf S=\int_D\nabla\cdot\mathbf V\,dV$。前者坐标无关，后者便于计算。
@@ -1170,7 +1192,7 @@ $*\tilde V$ 把向量变成「通量 $(n-1)$-形式」；$d$ 把它变成「源�
 **6. Cauchy 定理与 Stokes 的关系？**
 $f$ 全纯 ⇒ $f\,dz$ 闭（$\partial_{\bar z}f=0$）⇒ 回路积分为零。挖去奇点后，边界积分给出留数。
 
-### 7.8 一道综合题
+### 8.8 一道综合题
 
 **题目**：$V=(x^3,y^3,z^3)$，求通过单位球面的通量。
 
@@ -1192,7 +1214,7 @@ $$
 
 **读法**：散度法把「曲面积分」变成「一维径向积分」，这是 Gauss 定理最实用的地方。$\square$
 
-### 7.9 一句话小结
+### 8.9 一句话小结
 
 本章所有结果都可以浓缩成一句话：**「边界上的积分 = 内部 $d$ 的积分」**，再配合三种翻译——
 
@@ -1204,9 +1226,8 @@ $$
 
 **最后一句话**：如果只会一个公式，就记 $\int_{\partial c}\omega=\int_c d\omega$；其余全部是它在不同阶数、不同度规下的翻译。**判断用哪条定理时，先数维数，再看被积对象是向量还是形式，最后检查边界定向——三步走完，公式自然选对。** 如果三步都对了却算错，九成是漏了 $\sqrt{|g|}$ 或外法向的符号，值得回头逐项核对。
 
-## 8. 延伸阅读
+## 9. 延伸阅读
 
 - [[第07章 形式的积分]]：Stokes 定理与链。
 - [[第09章 庞加莱引理与上同调]]：闭而不恰当与「洞」。
 - [[第15章 平行移动与线性联络]]：弯曲空间中的散度。
-
