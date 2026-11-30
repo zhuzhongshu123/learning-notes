@@ -251,6 +251,27 @@ $$
 
 > **图 8-2**　点电荷的高斯定律：任意半径球面的通量都是 $Q$；球壳内外通量相等，故壳内「看起来无源」。**源集中在原点，是 δ 函数，不是普通散度。**
 
+### 例（半球通量）
+
+取上半球 $S^2_+$ 与 $V=z\partial_z$。
+
+**第一步：散度。** $\operatorname{div}V=1$。
+
+**第二步：半球的直接计算。** 在单位球面上 $V\cdot n=z^2=\cos^2\vartheta$，故
+
+$$
+\int_{S^2_+}V\cdot dS=\int_0^{2\pi}\!\!\int_0^{\pi/2}\cos^2\vartheta\sin\vartheta\,d\vartheta\,d\varphi
+=2\pi\cdot\frac13=\frac{2\pi}{3}.
+$$
+
+**第三步：用 Gauss 核对。** 上半球与圆盘围成半 ball $B_+$：
+
+$$
+\int_{B_+}\operatorname{div}V\,dV=\frac12\cdot\frac{4\pi}{3}=\frac{2\pi}{3}.
+$$
+
+圆盘上 $V=0$（因为 $z=0$），故边界通量全来自半球 ✓。$\square$
+
 ### 定理 3（不可压缩 ⇔ 保体积）
 
 **动机**：流体力学说「不可压缩」；几何上它到底是什么意思？定理给出三种等价说法。
@@ -367,6 +388,56 @@ $$
 $$
 
 **第三步：用 $d^2=0$。** 故 $\delta^2=0$。$\square$
+
+### 例（余微分在 1-形式上的计算）
+
+在 $\mathbb{R}^3$ 中，$\delta=(-1)^{3+3+1}*d*=-*d*$。
+
+**例 1**：$\alpha=x\,dx$。
+
+**第一步：$*\alpha$。** $*dx=dy\wedge dz$，故 $*\alpha=x\,dy\wedge dz$。
+
+**第二步：$d$。** $d(x\,dy\wedge dz)=dx\wedge dy\wedge dz=\omega$。
+
+**第三步：$*$ 与符号。** $*\omega=1$，故 $\delta\alpha=-1$。
+
+**核对**：$\alpha$ 对应向量 $V=(x,0,0)$，$\operatorname{div}V=1$；$\delta\alpha=-\operatorname{div}V=-1$ ✓。
+
+**例 2**：$\alpha=x\,dy$。
+
+**第一步：$*\alpha$。** $*dy=dz\wedge dx$，故 $*\alpha=x\,dz\wedge dx$。
+
+**第二步：$d$。** $d(x\,dz\wedge dx)=dx\wedge dz\wedge dx=0$。
+
+**第三步：结论。** $\delta\alpha=0$。
+
+**核对**：对应 $V=(0,x,0)$，$\operatorname{div}V=0$ ✓。
+
+> **一般公式**：对 1-形式 $\alpha=\alpha_idx^i$，$\delta\alpha=-\operatorname{div}V$，其中 $V=\alpha^\sharp$。所以 $\delta$ 是「散度的形式版本」。
+
+### 习题 8.3.5　$\delta$ 的分量公式
+
+**题目**：在 $\mathbb{R}^3$ 笛卡尔坐标中，证明对 $\alpha=\alpha_idx^i$，
+
+$$
+\delta\alpha=-\big(\partial_x\alpha_x+\partial_y\alpha_y+\partial_z\alpha_z\big).
+$$
+
+**解答**：
+
+**第一步：$*\alpha$。**
+
+$$
+*\alpha=\alpha_xdy\wedge dz+\alpha_ydz\wedge dx+\alpha_zdx\wedge dy .
+$$
+
+**第二步：$d$。** 只有「系数对本方向求导」的项存活：
+
+$$
+d(*\alpha)=(\partial_x\alpha_x+\partial_y\alpha_y+\partial_z\alpha_z)dx\wedge dy\wedge dz .
+$$
+
+**第三步：再取 $*$。** 得散度；乘符号 $-1$（$\delta=-*d*$）即得。$\square$
 
 ### 3.2 函数上的 Laplace 算子
 
@@ -583,7 +654,105 @@ $$
 
 $\square$
 
-## 6. 复变量：Cauchy 定理
+### 例（柱坐标下的向量分析）
+
+柱坐标 $(r,\varphi,z)$ 的 Lamé 系数是 $h=(1,r,1)$。
+
+**第一步：梯度。**
+
+$$
+\nabla f=\partial_rf\,\hat e_r+\frac1r\partial_\varphi f\,\hat e_\varphi+\partial_zf\,\hat e_z .
+$$
+
+**第二步：散度。** 用 $\operatorname{div}V=\frac1{h_1h_2h_3}\sum\partial_i(V^ih_jh_k)$：
+
+$$
+\operatorname{div}V=\frac1r\partial_r(rV^r)+\frac1r\partial_\varphi V^\varphi+\partial_zV^z .
+$$
+
+**第三步：Laplace。**
+
+$$
+\Delta f=\frac1r\partial_r(r\partial_rf)+\frac1{r^2}\partial_\varphi^2f+\partial_z^2f .
+$$
+
+**数值核对**：$f=r^2$。$\Delta f=\frac1r\partial_r(r\cdot2r)=4$；与笛卡尔下 $\Delta(x^2+y^2)=4$ 一致 ✓。
+
+**读法**：$\frac1r$ 与 $r$ 因子全部来自 $h_2=r$；忘记它们是最常见的错误。$\square$
+
+### 习题 8.5.11　三种坐标的显式公式
+
+**题目**：写出笛卡尔、柱、球坐标下的梯度与散度。
+
+**解答**：
+
+**笛卡尔**：$\nabla f=(\partial_xf,\partial_yf,\partial_zf)$；$\operatorname{div}V=\partial_xV^x+\partial_yV^y+\partial_zV^z$。
+
+**柱**：见上例。
+
+**球**：
+
+$$
+\nabla f=\partial_rf\,\hat e_r+\frac1r\partial_\vartheta f\,\hat e_\vartheta+\frac1{r\sin\vartheta}\partial_\varphi f\,\hat e_\varphi,
+$$
+
+$$
+\operatorname{div}V=\frac1{r^2}\partial_r(r^2V^r)+\frac1{r\sin\vartheta}\partial_\vartheta(\sin\vartheta\,V^\vartheta)+\frac1{r\sin\vartheta}\partial_\varphi V^\varphi .
+$$
+
+**核对**：$V=r\partial_r$ 时球坐标散度为 $\frac1{r^2}\partial_r(r^3)=3$ ✓。$\square$
+
+### 习题 8.2.9　流体力学的连续性方程
+
+**题目**：设 $\rho$ 是密度、$V$ 是速度。证明质量守恒可写成
+
+$$
+\partial_t\rho+\operatorname{div}(\rho V)=0 .
+$$
+
+**解答**：
+
+**第一步：任意区域的质量。**
+
+$$
+M(t)=\int_{D(t)}\rho\,\omega .
+$$
+
+**第二步：求导。** 用第 4 章的体积导数（带密度）：
+
+$$
+\frac{dM}{dt}=\int_D\big(\partial_t\rho+\operatorname{div}(\rho V)\big)\omega .
+$$
+
+**第三步：守恒。** 对一切 $D$，$dM/dt=0$，故被积函数为零。$\square$
+
+> **读法**：$\operatorname{div}(\rho V)$ 是「质量通量的散度」；方程说「密度的增加 = 流入的质量」。
+
+### 5.5 电磁学的形式版本
+
+在四维时空中，令 $F=\frac12F_{\mu\nu}dx^\mu\wedge dx^\nu$，$J=J_\mu dx^\mu$。
+
+**第一步：齐次方程。**
+
+$$
+dF=0 .
+$$
+
+展开后给出「无磁单极」与法拉第定律（第 6 章例 4 已算过两个分量）。
+
+**第二步：非齐次方程。**
+
+$$
+d{*}F=J .
+$$
+
+展开后给出高斯定律与安培–麦克斯韦定律。
+
+**第三步：为什么用形式。** 四个方程压成两行；换坐标时自动保持形式；积分形式（Gauss、Faraday）直接由 Stokes 得到。
+
+**第四步：规范势。** 局部上 $F=dA$（因为 $dF=0$ 且局部可缩）；$A$ 就是电磁势。**规范变换 $A\to A+d\chi$ 不改变 $F$**，这就是规范不变性的几何来源。
+
+### 6. 复变量：Cauchy 定理
 
 ### 定理 7（Cauchy）
 
@@ -629,6 +798,26 @@ $$
 </div>
 
 > **图 8-6**　Cauchy 定理：在全纯区域内，回路积分绕一圈为零；一旦区域里有奇点（挖洞），积分就不再为零。**「洞」是第 9 章上同调的主角。**
+
+### 例（球坐标验证 Gauss）
+
+取 $V=r^2\partial_r$。
+
+**第一步：散度。** 由习题 8.2.5，
+
+$$
+\operatorname{div}V=\frac1{r^2}\frac{d}{dr}(r^2\cdot r^2)=\frac1{r^2}\cdot4r^3=4r .
+$$
+
+**第二步：体积分。** 半径 $R$ 的球：
+
+$$
+\int_{B_R}4r\,\omega=\int_0^R4r\cdot4\pi r^2\,dr=16\pi\cdot\frac{R^4}{4}=4\pi R^4 .
+$$
+
+**第三步：面积分。** 球面上 $V\cdot n=R^2$，面积 $4\pi R^2$，故通量 $=4\pi R^4$。
+
+**第四步：核对。** 两边相等 ✓。**这个例子说明：散度里的 $1/r^2$ 因子与球面积的 $4\pi r^2$ 正好配套。** $\square$
 
 ## 7. 收尾
 
